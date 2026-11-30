@@ -1,0 +1,128 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background-color: #f4f3ef;
+    color: #222;
+}
+
+.barra{
+    background-color: #111;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 6%;
+}
+
+header h1{
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+nav a{
+    text-decoration: none;
+    color: #222;
+    margin-left: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.principal{
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    padding: 50px 8%;
+    background-color: #deddd8;
+}
+
+.contenido h2{
+    font-size: 65px;
+    margin: 20px 0;
+}
+
+.contenido p {
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.boton {
+    display: inline-block;
+    background-color: #111;
+    color: white;
+    padding: 15px 25px;
+    text-decoration: none;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.categorias {
+    padding: 60px 7%;
+    text-align: center;
+}
+
+.tarjetas{
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.tarjeta {
+    flex: 1;
+    background-color: #222;
+    color: white;
+    padding: 65px 15px;
+}
+
+.tarjeta h3{
+    margin-bottom: 12px;
+}
+
+.productos {
+    background-color: white;
+    padding: 60px 7%;
+    text-align: center;
+    min-height: 200px;
+}
+
+.productos p {
+    margin-top: 25px;
+}
+
+footer{
+    background-color: #111;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 12px;
+}
+
+@media(max-width: 650px){
+    header{
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav a{
+        margin: 5px;
+    }
+
+    .contenido h2{
+        font-size: 42px;
+    }
+
+    .tarjetas {
+        flex-direction: column;
+    }
+}
