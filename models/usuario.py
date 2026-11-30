@@ -5,6 +5,7 @@ class UsuarioBase(BaseModel):
     apellido: str
     correo: str
     telefono: str
+    activo: bool = True
 
 class UsuarioID(UsuarioBase):
     id: int

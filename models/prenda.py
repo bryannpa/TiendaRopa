@@ -12,5 +12,5 @@ class PrendaBase(BaseModel):
 class PrendaID(PrendaBase):
     id : int
 
-class PrendaRespuesta(PrendaBase):
+class PrendaRespuesta(PrendaID):
     nombre_vendedor: str
