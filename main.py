@@ -10,7 +10,7 @@ app = FastAPI()
 app.mount("/estilos", StaticFiles(directory="estilos"), name="estilos")
 
 @app.get("/", response_class=FileResponse)
-def inicio():
+def index():
     return FileResponse("index.html")
 
 app.include_router(
