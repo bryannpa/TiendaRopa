@@ -1,7 +1,17 @@
 from fastapi import FastAPI
+from starlette.responses import HTMLResponse
+
 from routers import prenda, usuario, vendedor, compra
+from fastapi.staticfiles import  StaticFiles
+from fastapi.responses import FileResponse
 
 app = FastAPI()
+
+app.mount("/estilos", StaticFiles(directory="estilos"), name="estilos")
+
+@app.get("/", response_class=FileResponse)
+def inicio():
+    return FileResponse("index.html")
 
 app.include_router(
     router=prenda.router,
