@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mis compras - WestShop</title>
+
+    <link rel="stylesheet" href="/estilos/estilo.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f4f4;
+            color: #151515;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding: 20px 6%;
+            background: #111;
+            color: #fff;
+        }
+
+        header h1 {
+            color: #fff;
+            margin: 0;
+            font-size: 30px;
+            letter-spacing: 5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ed1c24;
+        }
+
+        .barra {
+            background: #d71920;
+            color: white;
+            text-align: center;
+            padding: 11px;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        main {
+            min-height: 65vh;
+            padding: 55px 6%;
+            background: #fff;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 30px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin: 0 0 35px;
+        }
+
+        h2::after {
+            content: "";
+            display: block;
+            width: 65px;
+            height: 5px;
+            background: #d71920;
+            margin: 12px auto 0;
+        }
+
+        #contenedor-compras {
+            max-width: 1000px;
+            margin: 25px auto;
+        }
+
+        .tarjeta-compra {
+            border: 1px solid #ddd;
+            border-left: 5px solid #d71920;
+            border-radius: 6px;
+            padding: 18px;
+            margin-bottom: 15px;
+            background: #f8f8f8;
+        }
+
+        .tarjeta-compra h3 {
+            margin-top: 0;
+        }
+
+        footer {
+            background: #111;
+            color: #fff;
+            text-align: center;
+            padding: 28px;
+            border-top: 5px solid #d71920;
+        }
+
+        .boton {
+            display: inline-block;
+            background: #d71920;
+            color: #fff;
+            padding: 11px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="barra">
+        Envíos gratis en tus compras
+    </div>
+
+    <header>
+
+        <h1>WESTSHOP</h1>
+
+        <nav>
+            <a href="/">INICIO</a>
+            <a href="/#productos">PRODUCTOS</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <h2>Mis compras</h2>
+
+        <div id="contenedor-compras">
+            Cargando tus compras...
+        </div>
+
+    </main>
+
+    <footer>
+        <p>WestShop - Tienda de ropa</p>
+    </footer>
+
+    <script>
+
+        async function cargarHistorial() {
+
+            const usuarioId = localStorage.getItem("usuario_id");
+            const tipo = localStorage.getItem("tipo_cuenta");
+
+            const contenedor = document.getElementById(
+                "contenedor-compras"
+            );
+
+            if (!usuarioId || tipo !== "comprador") {
+
+                contenedor.innerHTML =
+                    '<p style="text-align:center;">Debes iniciar sesión como comprador para ver tus compras.</p>' +
+                    '<p style="text-align:center;"><a class="boton" href="/login">Iniciar sesión</a></p>';
+
+                return;
+
+            }
+
+            try {
+
+                const respuesta = await fetch(
+                    "/compras/usuario/" + usuarioId
+                );
+
+                if (!respuesta.ok) {
+                    throw new Error("No se pudo consultar el historial.");
+                }
+
+                const compras = await respuesta.json();
+
+                if (!compras.length) {
+
+                    contenedor.innerHTML =
+                        '<p style="text-align:center;">Todavía no tienes compras registradas.</p>';
+
+                    return;
+
+                }
+
+                contenedor.innerHTML = compras.map(compra => {
+
+                    const precioUnitario = Number(
+                        compra.precio_unitario || 0
+                    );
+
+                    const total = Number(
+                        compra.total !== undefined
+                            ? compra.total
+                            : precioUnitario * Number(compra.cantidad)
+                    );
+
+                    const precio = precioUnitario.toLocaleString(
+                        "es-CO",
+                        {
+                            style: "currency",
+                            currency: "COP",
+                            maximumFractionDigits: 0
+                        }
+                    );
+
+                    const totalFormateado = total.toLocaleString(
+                        "es-CO",
+                        {
+                            style: "currency",
+                            currency: "COP",
+                            maximumFractionDigits: 0
+                        }
+                    );
+
+                    const nombrePrenda =
+                        compra.prenda &&
+                        compra.prenda !== "Prenda eliminada"
+                            ? compra.prenda
+                            : "Prenda #" + compra.prenda_id;
+
+                    const fecha = compra.fecha ||
+                        "Fecha no registrada";
+
+                    const vendedor = compra.vendedor ||
+                        "Vendedor #" + compra.vendedor_id;
+
+                    return `
+
+                        <div class="tarjeta-compra">
+
+                            <h3>
+                                Compra #${compra.id}
+                            </h3>
+
+                            <p>
+                                <strong>Fecha de compra:</strong>
+                                ${fecha}
+                            </p>
+
+                            <p>
+                                <strong>Prenda:</strong>
+                                ${nombrePrenda}
+                            </p>
+
+                            <p>
+                                <strong>Vendedor:</strong>
+                                ${vendedor}
+                            </p>
+
+                            <p>
+                                <strong>Cantidad:</strong>
+                                ${compra.cantidad}
+                            </p>
+
+                            <p>
+                                <strong>Precio unitario:</strong>
+                                ${precio}
+                            </p>
+
+                            <p>
+                                <strong>Total pagado:</strong>
+                                ${totalFormateado}
+                            </p>
+
+                        </div>
+
+                    `;
+
+                }).join("");
+
+            } catch (error) {
+
+                contenedor.innerHTML =
+                    '<p style="color:#d71920;text-align:center;">No se pudo cargar el historial. Intenta nuevamente.</p>';
+
+                console.error(error);
+
+            }
+
+        }
+
+        cargarHistorial();
+
+    </script>
+
+</body>
+</html>

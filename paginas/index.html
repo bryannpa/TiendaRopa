@@ -1,66 +1,1023 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width", initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WestShop</title>
-
     <link rel="stylesheet" href="/estilos/estilo.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f4f4;
+            color: #151515;
+        }
+
+        .barra {
+            background: #d71920;
+            color: white;
+            text-align: center;
+            padding: 11px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding: 20px 6%;
+            background: #111;
+            color: white;
+        }
+
+        header h1 {
+            color: white;
+            letter-spacing: 5px;
+            font-size: 30px;
+            font-weight: 900;
+            margin: 0;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #d71920;
+        }
+
+        #sesion-usuario {
+            display: none;
+            align-items: center;
+            gap: 12px;
+        }
+
+        #mensaje-usuario {
+            color: white;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        #sesion-usuario button,
+        .boton-principal {
+            padding: 11px 16px;
+            border: none;
+            border-radius: 5px;
+            background: #d71920;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .presentacion {
+            text-align: center;
+            padding: 100px 20px;
+            background: #111;
+            color: white;
+            border-bottom: 7px solid #d71920;
+        }
+
+        .presentacion h2 {
+            color: white;
+            font-size: clamp(35px, 6vw, 65px);
+            font-weight: 900;
+            text-transform: uppercase;
+            margin: 0 0 15px;
+        }
+
+        .presentacion p {
+            color: #eee;
+            font-size: 18px;
+        }
+
+        .categorias {
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .categorias h2,
+        #productos h2,
+        .titulo-seccion {
+            font-size: 30px;
+            font-weight: 900;
+            text-align: center;
+            text-transform: uppercase;
+            margin-bottom: 35px;
+        }
+
+        .categorias h2::after,
+        #productos h2::after,
+        .titulo-seccion::after {
+            content: "";
+            display: block;
+            width: 65px;
+            height: 5px;
+            background: #d71920;
+            margin: 12px auto 0;
+        }
+
+        .contenedor-categorias {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        .categoria {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 150px;
+            background: #151515;
+            color: white;
+            padding: 30px;
+            width: 30%;
+            min-width: 220px;
+            border-bottom: 6px solid #d71920;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .categoria:hover {
+            background: #d71920;
+            transform: translateY(-5px);
+        }
+
+        .categoria h3 {
+            color: white;
+            font-size: 23px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .categoria-roja {
+            background: #d71920;
+        }
+
+        #productos {
+            padding: 55px 6%;
+            scroll-margin-top: 20px;
+        }
+
+        #contenedor-productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .producto {
+            background: white;
+            border: 1px solid #ddd;
+            border-bottom: 5px solid #d71920;
+            border-radius: 9px;
+            padding: 18px;
+            box-shadow: 0 3px 10px rgba(0,0,0,.07);
+        }
+
+        .imagen-producto {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            background: #f2f2f2;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .producto h3 {
+            font-size: 21px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .cantidad-compra {
+            width: 75px;
+            padding: 10px;
+            margin: 8px 5px 8px 0;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        .boton-comprar,
+        .boton-todos {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: #d71920;
+            color: white;
+            font-weight: bold;
+        }
+
+        .boton-comprar:disabled {
+            background: #888;
+            cursor: not-allowed;
+        }
+
+        .boton-todos {
+            background: #151515;
+        }
+
+
+
+        .seccion-interna {
+            display: none;
+            padding: 50px 6%;
+            background: #f4f4f4;
+            border-top: 6px solid #d71920;
+            scroll-margin-top: 15px;
+        }
+
+        .contenedor-formulario {
+            max-width: 680px;
+            margin: 25px auto 40px;
+            padding: 25px;
+            background: white;
+            border-top: 6px solid #d71920;
+            border-radius: 7px;
+        }
+
+        .campo {
+            margin-bottom: 16px;
+        }
+
+        .campo label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .campo input,
+        .campo select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .botones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .boton-negro {
+            background: #151515;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .boton-rojo {
+            background: #d71920;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #vistaPrevia {
+            display: none;
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            margin-top: 12px;
+        }
+
+        .tabla-contenedor {
+            overflow-x: auto;
+            background: white;
+            padding: 15px;
+            border-radius: 7px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #151515;
+            color: white;
+        }
+
+        .mensaje {
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #d71920;
+        }
+
+        .exito {
+            color: #16833b;
+        }
+
+        .panel-vendedor {
+            background: #151515;
+            color: white;
+            padding: 25px;
+            border-left: 6px solid #d71920;
+            border-radius: 5px;
+            margin-bottom: 25px;
+        }
+
+        .panel-vendedor p {
+            color: white;
+        }
+
+        .acciones-panel {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .acciones-panel button {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 5px;
+            background: #151515;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .acciones-panel button:hover {
+            background: #d71920;
+        }
+
+        #mis-compras {
+            display: none;
+            padding: 55px 6%;
+            background: white;
+            scroll-margin-top: 20px;
+        }
+
+        .tarjeta-compra {
+            border: 1px solid #ddd;
+            border-left: 5px solid #d71920;
+            border-radius: 6px;
+            padding: 18px;
+            margin-bottom: 15px;
+            background: #f8f8f8;
+        }
+
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 28px;
+            margin-top: 30px;
+            border-top: 5px solid #d71920;
+        }
+
+        @media(max-width: 750px) {
+            header {
+                flex-direction: column;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            #sesion-usuario {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .presentacion {
+                padding: 65px 15px;
+            }
+
+            .categoria {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
+
 <body>
+
     <div class="barra">
-        Envios gratis en tus compras
+        ENVÍOS GRATIS EN TUS COMPRAS
     </div>
 
     <header>
-        <h1>Westshop</h1>
+
+        <h1>WESTSHOP</h1>
+
         <nav>
-            <a href="/">INICIO</a>
-            <a href="/">HOMBRE</a>
-            <a href="/">MUJER</a>
-            <a href="/">PRODUCTOS</a>
+            <a href="#inicio" onclick="mostrarInicio(); return false;">INICIO</a>
+            <a href="#productos">PRODUCTOS</a>
+
+            <a href="#mis-compras" id="enlace-compras"
+               style="display:none;"
+               onclick="mostrarMisCompras(); return false;">
+                MIS COMPRAS
+            </a>
+
+            <a href="/administrar" id="enlace-administrar"
+               style="display:none;">
+                ADMINISTRAR
+            </a>
+
+            <a href="/login" id="enlace-login">
+                INICIAR SESIÓN
+            </a>
         </nav>
+
+        <div id="sesion-usuario">
+            <p id="mensaje-usuario"></p>
+            <button onclick="cerrarSesion()">CERRAR SESIÓN</button>
+        </div>
+
     </header>
-        <section class="principal">
-            <div class="contenido">
-                <p>COLECCION</p>
-                <h2>VISTE A<br>TU ESTILO.</h2>
-                <p>encuentra las mejores prendas para ti</p>
-                <a href="#productos" class=boton">
-                    COMPRA AHORA
-                </a>
-            </div>
+
+    <main>
+
+
+
+        <div id="pantalla-inicio">
+        <section class="presentacion">
+            <h2>Bienvenido a WestShop</h2>
+            <p>Encuentra las mejores prendas y crea tu propio estilo.</p>
         </section>
+
+
 
         <section class="categorias">
-            <h2>NUESTRAS CATEGORIAS</h2>
-            <div class="tarjeta" >
-                <div class="tarjeta" id="hombre">
-                    <h3>HOMBRE</h3>
-                    <p>estilos para tu dia</p>
+
+            <h2>Nuestras categorías</h2>
+
+            <div class="contenedor-categorias">
+
+                <div class="categoria"
+                     onclick="filtrarCategoria('camisa')">
+                    <h3>Camisas</h3>
                 </div>
 
-                <div class="tarjeta" id="mujer">
-                    <h3>MUJER</h3>
-                    <p>estilos para tu dia</p>
+                <div class="categoria categoria-roja"
+                     onclick="filtrarCategoria('pantalon')">
+                    <h3>Pantalones</h3>
                 </div>
 
-                <div class="tarjeta" id="niños">
-                    <h3>NIÑOS</h3>
-                    <p>estilos para tu dia</p>
+                <div class="categoria"
+                     onclick="filtrarCategoria('chaqueta')">
+                    <h3>Chaquetas</h3>
+                </div>
+
+                <div class="categoria categoria-roja"
+                     onclick="filtrarCategoria('falda')">
+                    <h3>Faldas</h3>
+                </div>
+
+                <div class="categoria"
+                     onclick="filtrarCategoria('accesorio')">
+                    <h3>Accesorios</h3>
                 </div>
 
             </div>
         </section>
 
-        <section class="productos" id="productos">
-            <h2>NUESTROS PRODUCTOS</h2>
-            <p>aqui encontraras nuestros catalogo</p>
+
+
+        <section id="productos">
+
+            <h2 id="titulo-catalogo">Nuestros productos</h2>
+
+            <div style="text-align:center; margin-bottom:25px;">
+                <button class="boton-todos"
+                        onclick="filtrarCategoria('todos')">
+                    VER TODOS LOS PRODUCTOS
+                </button>
+            </div>
+
+            <div id="contenedor-productos">
+                Cargando productos...
+            </div>
+
+        </section>
+        </div>
+
+        <section id="mis-compras">
+            <div style="text-align:center; margin-bottom:25px;">
+                <button class="boton-todos" onclick="mostrarInicio()">VOLVER A INICIO</button>
+            </div>
+
+            <h2 class="titulo-seccion">Mis compras</h2>
+
+            <div id="contenedor-compras">
+                Consulta aquí tus pedidos.
+            </div>
+
         </section>
 
-        <footer>
-            <p>WESTSHOP © 2026 - Todos los derechos reservados</p>
-        </footer>
+
+    </main>
+
+    <footer>
+        <p>WESTSHOP © 2026 - Todos los derechos reservados</p>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+
+        let todasLasPrendas = [];
+        let vendedorId = localStorage.getItem("usuario_id");
+
+        function obtenerTipoCuenta() {
+            return (localStorage.getItem("tipo_cuenta") || "")
+                .toLowerCase()
+                .trim();
+        }
+
+        function mostrarSesion() {
+
+            const usuarioId = localStorage.getItem("usuario_id");
+            const nombre = localStorage.getItem("usuario_nombre");
+            const tipo = obtenerTipoCuenta();
+
+            vendedorId = usuarioId;
+
+            const sesion = document.getElementById("sesion-usuario");
+            const mensaje = document.getElementById("mensaje-usuario");
+
+            const login = document.getElementById("enlace-login");
+            const administrar = document.getElementById("enlace-administrar");
+            const compras = document.getElementById("enlace-compras");
+            administrar.style.display = "none";
+            compras.style.display = "none";
+
+            if (!usuarioId || !tipo) {
+
+                sesion.style.display = "none";
+                login.style.display = "inline";
+
+                return;
+            }
+            sesion.style.display = "flex";
+            login.style.display = "none";
+
+            mensaje.textContent =
+                "¡Hola, " + (nombre || "Usuario") +
+                "! Has iniciado sesión como " + tipo + ".";
+
+            if (tipo === "vendedor") {
+
+                administrar.style.setProperty("display", "inline-block", "important");
+                administrar.style.setProperty("visibility", "visible", "important");
+                administrar.style.setProperty("opacity", "1", "important");
+
+            } else if (tipo === "comprador") {
+
+                compras.style.display = "inline-block";
+
+            }
+
+        }
+
+        function cerrarSesion() {
+
+            localStorage.removeItem("usuario_id");
+            localStorage.removeItem("usuario_nombre");
+            localStorage.removeItem("tipo_cuenta");
+
+            window.location.href = "/";
+
+        }
+
+        function obtenerRutaImagen(imagen) {
+
+            if (!imagen) return "";
+
+            let ruta = imagen.replace(/\\/g, "/");
+            ruta = ruta.replace(/^\/+/, "");
+            ruta = ruta.replace(/^imagenes\//, "");
+
+            return "/imagenes/" + ruta;
+
+        }
+
+        function normalizarTipo(tipo) {
+
+            return String(tipo)
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .trim();
+
+        }
+
+
+        function filtrarCategoria(categoria) {
+
+            let filtradas = todasLasPrendas;
+
+            const titulo = document.getElementById("titulo-catalogo");
+
+            if (categoria !== "todos") {
+
+                filtradas = todasLasPrendas.filter(prenda => {
+
+                    const tipo = normalizarTipo(prenda.tipo);
+
+                    if (categoria === "camisa") {
+                        return tipo === "camisa" || tipo === "camisas";
+                    }
+
+                    if (categoria === "pantalon") {
+                        return tipo === "pantalon" || tipo === "pantalones";
+                    }
+
+                    if (categoria === "chaqueta") {
+                        return tipo === "chaqueta" || tipo === "chaquetas";
+                    }
+
+                    if (categoria === "falda") {
+                        return tipo === "falda" || tipo === "faldas";
+                    }
+
+                    if (categoria === "accesorio") {
+                        return tipo === "accesorio" || tipo === "accesorios";
+                    }
+
+                    return false;
+
+                });
+
+                const nombres = {
+                    camisa: "Camisas",
+                    pantalon: "Pantalones",
+                    chaqueta: "Chaquetas",
+                    falda: "Faldas",
+                    accesorio: "Accesorios"
+                };
+
+                titulo.textContent = nombres[categoria];
+
+            } else {
+
+                titulo.textContent = "Nuestros productos";
+
+            }
+
+            mostrarProductos(filtradas);
+
+            document.getElementById("productos")
+                .scrollIntoView({ behavior: "smooth" });
+
+        }
+
+        async function cargarPrendas() {
+
+            const contenedor =
+                document.getElementById("contenedor-productos");
+
+            try {
+
+                const respuesta = await fetch("/prenda/");
+
+                if (!respuesta.ok) {
+                    throw new Error("No se pudieron cargar los productos.");
+                }
+
+                todasLasPrendas = await respuesta.json();
+
+                mostrarProductos(todasLasPrendas);
+
+            } catch (error) {
+
+                contenedor.textContent = "Error al cargar los productos.";
+
+                console.error(error);
+
+            }
+
+        }
+
+        function mostrarProductos(prendas) {
+
+            const contenedor =
+                document.getElementById("contenedor-productos");
+
+            const tipoCuenta = obtenerTipoCuenta();
+
+            contenedor.innerHTML = "";
+
+            if (prendas.length === 0) {
+                contenedor.textContent =
+                    "No hay prendas disponibles en esta categoría.";
+                return;
+            }
+
+            prendas.forEach(prenda => {
+
+                const tarjeta = document.createElement("div");
+                tarjeta.className = "producto";
+
+                if (prenda.imagen) {
+
+                    const imagen = document.createElement("img");
+
+                    imagen.src = obtenerRutaImagen(prenda.imagen);
+                    imagen.alt = "Imagen de " + prenda.tipo;
+                    imagen.className = "imagen-producto";
+
+                    tarjeta.appendChild(imagen);
+
+                }
+
+                const titulo = document.createElement("h3");
+                titulo.textContent = prenda.tipo;
+
+                const detalles = document.createElement("p");
+
+                detalles.textContent =
+                    "Talla: " + prenda.talla +
+                    " | Color: " + prenda.color +
+                    " | Precio: $" + Number(prenda.precio).toLocaleString("es-CO") +
+                    " | Disponibles: " + prenda.cantidad;
+
+                tarjeta.appendChild(titulo);
+                tarjeta.appendChild(detalles);
+
+                if (tipoCuenta === "comprador") {
+
+                    const cantidad = document.createElement("input");
+
+                    cantidad.type = "number";
+                    cantidad.min = "1";
+                    cantidad.max = prenda.cantidad;
+                    cantidad.value = "1";
+                    cantidad.className = "cantidad-compra";
+                    cantidad.id = "cantidad-" + prenda.id;
+
+                    const boton = document.createElement("button");
+
+                    boton.textContent = "COMPRAR";
+                    boton.className = "boton-comprar";
+                    boton.disabled = Number(prenda.cantidad) <= 0;
+
+                    boton.onclick = () => comprarPrenda(prenda.id);
+
+                    tarjeta.appendChild(cantidad);
+                    tarjeta.appendChild(boton);
+
+                } else if (tipoCuenta === "vendedor") {
+
+                    const texto = document.createElement("p");
+                    texto.textContent = "Vista de vendedor";
+                    tarjeta.appendChild(texto);
+
+                } else {
+
+                    const enlace = document.createElement("a");
+                    enlace.href = "/login";
+                    enlace.textContent = "Inicia sesión para comprar";
+                    tarjeta.appendChild(enlace);
+
+                }
+
+                contenedor.appendChild(tarjeta);
+
+            });
+
+        }
+
+        async function comprarPrenda(prendaId) {
+
+            const usuarioId = localStorage.getItem("usuario_id");
+            const tipo = obtenerTipoCuenta();
+            vendedorId = usuarioId;
+
+            if (!usuarioId || tipo !== "comprador") {
+                alert("Debes iniciar sesión como comprador.");
+                window.location.href = "/login";
+                return;
+            }
+
+            const cantidad = Number(
+                document.getElementById("cantidad-" + prendaId).value
+            );
+
+            if (!Number.isInteger(cantidad) || cantidad <= 0) {
+                alert("Ingresa una cantidad válida.");
+                return;
+            }
+
+            try {
+
+                const respuesta = await fetch("/compras/", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        usuario_id: Number(usuarioId),
+                        prenda_id: Number(prendaId),
+                        cantidad: cantidad
+                    })
+
+                });
+
+                const resultado = await respuesta.json();
+
+                if (!respuesta.ok) {
+                    alert(resultado.detail || "No se pudo realizar la compra.");
+                    return;
+                }
+
+                Swal.fire({
+                    title: "¡Compra exitosa!",
+                    text: "Tu compra se ha realizado correctamente. ¡Gracias por elegir WestShop!",
+                    icon: "none",
+                    confirmButtonText: "Continuar",
+                    confirmButtonColor: "#91483f",
+                    background: "#ffffff",
+                    color: "#222222",
+                    showClass: {
+                        popup: ""
+                    },
+                    hideClass: {
+                        popup: ""
+                    },
+                    customClass: {
+                        popup: "ventana-westshop",
+                        confirmButton: "boton-westshop"
+                    }
+                });
+
+                await cargarPrendas();
+
+            } catch (error) {
+
+                alert("Ocurrió un error al realizar la compra.");
+                console.error(error);
+
+            }
+
+        }
+
+        function mostrarInicio() {
+            document.getElementById("pantalla-inicio").style.display = "block";
+            document.getElementById("mis-compras").style.display = "none";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        async function mostrarMisCompras() {
+            const usuarioId = localStorage.getItem("usuario_id");
+            const tipo = obtenerTipoCuenta();
+
+            if (!usuarioId || tipo !== "comprador") {
+                alert("Debes iniciar sesión como comprador.");
+                return;
+            }
+
+            document.getElementById("pantalla-inicio").style.display = "none";
+            document.getElementById("mis-compras").style.display = "block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            await cargarHistorial();
+        }
+
+        async function cargarHistorial() {
+
+            const usuarioId = localStorage.getItem("usuario_id");
+            const tipo = obtenerTipoCuenta();
+            vendedorId = usuarioId;
+
+            const seccion = document.getElementById("mis-compras");
+            const contenedor = document.getElementById("contenedor-compras");
+
+            if (!usuarioId || tipo !== "comprador") {
+                alert("Debes iniciar sesión como comprador.");
+                return;
+            }
+
+            seccion.style.display = "block";
+            contenedor.textContent = "Cargando tus compras...";
+
+            try {
+
+                const respuesta = await fetch(
+                    "/compras/usuario/" + usuarioId
+                );
+
+                if (!respuesta.ok) {
+                    throw new Error("No se pudo consultar el historial.");
+                }
+
+                const compras = await respuesta.json();
+
+                if (compras.length === 0) {
+                    contenedor.textContent =
+                        "Todavía no tienes compras registradas.";
+                    seccion.scrollIntoView({ behavior: "smooth" });
+                    return;
+                }
+
+                contenedor.innerHTML = "";
+
+                compras.forEach(compra => {
+                    const tarjeta = document.createElement("div");
+                    tarjeta.className = "tarjeta-compra";
+
+                    const titulo = document.createElement("h3");
+                    titulo.textContent = "Compra #" + compra.id;
+
+                    const detalle = document.createElement("div");
+                    detalle.style.marginTop = "12px";
+                    detalle.style.lineHeight = "1.9";
+
+                    const precio = Number(compra.precio_unitario || 0);
+                    const total = Number(compra.total || precio * Number(compra.cantidad || 0));
+                    const formatoCOP = valor => valor.toLocaleString("es-CO", {
+                        style: "currency",
+                        currency: "COP",
+                        maximumFractionDigits: 0
+                    });
+
+                    detalle.innerHTML = "";
+                    const datos = [
+                        ["Fecha", compra.fecha || "No registrada"],
+                        ["Prenda", compra.prenda || ("Prenda #" + compra.prenda_id)],
+                        ["Vendedor", compra.vendedor || "No disponible"],
+                        ["Cantidad", compra.cantidad],
+                        ["Precio unitario", formatoCOP(precio)],
+                        ["Total pagado", formatoCOP(total)]
+                    ];
+
+                    datos.forEach(([etiqueta, valor]) => {
+                        const linea = document.createElement("p");
+                        const fuerte = document.createElement("strong");
+                        fuerte.textContent = etiqueta + ": ";
+                        linea.appendChild(fuerte);
+                        linea.appendChild(document.createTextNode(String(valor)));
+                        detalle.appendChild(linea);
+                    });
+
+                    tarjeta.appendChild(titulo);
+                    tarjeta.appendChild(detalle);
+                    contenedor.appendChild(tarjeta);
+                });
+
+                seccion.scrollIntoView({ behavior: "smooth" });
+
+            } catch (error) {
+
+                contenedor.textContent =
+                    "No se pudo cargar el historial. Intenta nuevamente.";
+
+                console.error(error);
+
+            }
+
+        }
+
+        mostrarSesion();
+        cargarPrendas();
+
+    </script>
 
 </body>
 </html>

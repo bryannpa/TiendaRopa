@@ -1,98 +1,136 @@
-import csv
-from models.compra import CompraBase, CompraID
-from models.prenda import PrendaBase
 
-data_base = "compras.csv"
-column_fields = ["id", "usuario_id", "prenda_id","vendedor_id", "cantidad"]
+import csv
+from pathlib import Path
+
+from models.compra import CompraBase, CompraID
+
+DATA_BASE = Path(__file__).resolve().parent.parent / "compras.csv"
+
+COLUMN_FIELDS = [
+    "id",
+    "usuario_id",
+    "prenda_id",
+    "vendedor_id",
+    "cantidad",
+    "precio_unitario",
+    "fecha"
+]
+
 
 def auto_id():
     try:
-        with open(data_base, "r", newline="", encoding="utf-8") as csvfile:
-            reader = csv.DictReader(csvfile, fieldnames=column_fields)
-            max_id = max(int(row["id"])for row in reader)
-            return max_id + 1
-    except (FileNotFoundError, ValueError):
+        with open(DATA_BASE, "r", newline="", encoding="utf-8") as csvfile:
+            reader = csv.reader(csvfile)
+            ids = [
+                int(row[0])
+                for row in reader
+                if row and row[0].isdigit()
+            ]
+
+            return max(ids, default=0) + 1
+
+    except FileNotFoundError:
         return 1
 
+
 def write_compra_into_csv(registrar: CompraID):
-    with open(data_base, mode="a", newline="",encoding="utf-8") as csvfile:
-        writer = csv.DictWriter(csvfile, fieldnames=column_fields)
+    with open(DATA_BASE, "a", newline="", encoding="utf-8") as csvfile:
+        writer = csv.DictWriter(
+            csvfile,
+            fieldnames=COLUMN_FIELDS
+        )
+
         writer.writerow(registrar.model_dump())
 
+
 def crear_compra(compra: CompraBase):
-    new_id = auto_id()
-    new_compra_ID = CompraID(id=new_id, **compra.model_dump())
-    write_compra_into_csv(new_compra_ID)
-    return new_compra_ID
+    nueva_compra = CompraID(
+        id=auto_id(),
+        **compra.model_dump()
+    )
+
+    write_compra_into_csv(nueva_compra)
+
+    return nueva_compra
+
 
 def read_all_compras():
+    compras = []
+
     try:
-        with open(data_base, "r", newline="", encoding="utf-8") as csvfile:
-            reader = csv.DictReader(csvfile, fieldnames=column_fields)
-            compras = []
+        with open(DATA_BASE, "r", newline="", encoding="utf-8") as csvfile:
+            reader = csv.reader(csvfile)
 
             for row in reader:
-                compra = CompraID(
-                    id=int(row["id"]),
-                    usuario_id=int(row["usuario_id"]),
-                    prenda_id=int(row["prenda_id"]),
-                    vendedor_id=int(row["vendedor_id"]),
-                    cantidad=int(row["cantidad"])
+                if not row:
+                    continue
+
+                if len(row) < 5:
+                    continue
+
+                compras.append(
+                    CompraID(
+                        id=int(row[0]),
+                        usuario_id=int(row[1]),
+                        prenda_id=int(row[2]),
+                        vendedor_id=int(row[3]),
+                        cantidad=int(row[4]),
+                        precio_unitario=float(row[5]) if len(row) > 5 and row[5] else 0,
+                        fecha=row[6] if len(row) > 6 and row[6] else "Fecha no registrada"
+                    )
                 )
-                compras.append(compra)
-            return compras
+
+        return compras
+
     except FileNotFoundError:
         return []
 
-def actualizar_compra(compra_id: int, compra_actualizada: CompraBase):
-    compras = read_all_compras()
-    encontrado = False
 
-    for i in range(len(compras)):
-        if compras[i].id == compra_id:
-            compras[i] = CompraID(
-                id=compra_id,
-                **compra_actualizada.model_dump()
-            )
-            encontrado = True
-            break
+def guardar_compras(compras):
+    temporal = DATA_BASE.with_suffix(".tmp")
 
-    if not encontrado:
-        return False
-
-    with open(data_base, "w", newline="", encoding="utf-8") as csvfile:
-        writer = csv.DictWriter(csvfile, fieldnames=column_fields)
+    with open(temporal, "w", newline="", encoding="utf-8") as csvfile:
+        writer = csv.DictWriter(
+            csvfile,
+            fieldnames=COLUMN_FIELDS
+        )
 
         for compra in compras:
             writer.writerow(compra.model_dump())
 
-    return True
+    temporal.replace(DATA_BASE)
+
+
+def actualizar_compra(compra_id: int, compra_actualizada: CompraBase):
+    compras = read_all_compras()
+
+    for indice, compra in enumerate(compras):
+        if compra.id == compra_id:
+
+            compras[indice] = CompraID(
+                id=compra_id,
+                **compra_actualizada.model_dump()
+            )
+
+            guardar_compras(compras)
+
+            return True
+
+    return False
 
 
 def eliminar_compra(compra_id: int):
     compras = read_all_compras()
-    compras_actualizadas = []
 
-    for compra in compras:
-        if compra.id != compra_id:
-            compras_actualizadas.append(compra)
+    compras_actualizadas = [
+        compra
+        for compra in compras
+        if compra.id != compra_id
+    ]
 
-    if len(compras) == len(compras_actualizadas):
+    if len(compras_actualizadas) == len(compras):
         return False
 
-    with open(data_base, "w", newline="", encoding="utf-8") as csvfile:
-        writer = csv.DictWriter(csvfile, fieldnames=column_fields)
-
-        for compra in compras_actualizadas:
-            writer.writerow(compra.model_dump())
+    guardar_compras(compras_actualizadas)
 
     return True
-
-def buscar_prenda_por_id(prenda_id: int):
-    prendas = read_prenda()
-
-    for prenda in prendas:
-        if prenda.id == prenda_id:
-            return prenda
-
-    return None

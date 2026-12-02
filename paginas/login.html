@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión - WestShop</title>
+    <link rel="stylesheet" href="/estilos/estilo.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background:
+                linear-gradient(135deg, transparent 0 78%, #d71920 78% 100%),
+                #111111 !important;
+            color: #ffffff;
+        }
+
+        .barra {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 20px;
+            background: #d71920 !important;
+            color: #ffffff !important;
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        body > header {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 15px 40px !important;
+            margin: 0 !important;
+            background: #111111 !important;
+            color: #ffffff !important;
+            border-bottom: 4px solid #d71920;
+        }
+
+        body > header h1 {
+            margin: 0 !important;
+            padding: 0 !important;
+            color: #ffffff !important;
+            font-size: 28px;
+        }
+
+        body > header nav {
+            display: flex;
+            align-items: center;
+            margin: 0;
+        }
+
+        body > header nav a {
+            color: #ffffff !important;
+            text-decoration: none !important;
+            font-weight: bold;
+            padding: 10px 15px;
+        }
+
+        body > header nav a:hover {
+            color: #d71920 !important;
+        }
+
+        .contenedor-login {
+            color: #111111 !important;
+            max-width: 450px;
+            width: calc(100% - 40px);
+            box-sizing: border-box;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #0002;
+        }
+
+        .contenedor-login h2 {
+            text-align: center;
+        }
+
+        .opciones {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .opciones button,
+        .formulario button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background: #222;
+            color: white;
+            cursor: pointer;
+        }
+
+        .opciones button.seleccionado {
+            background: #d71920;
+        }
+
+        .formulario input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .formulario label {
+            font-weight: bold;
+        }
+
+        .formulario button {
+            width: 100%;
+            margin-top: 10px;
+            background: #d71920;
+        }
+
+        .formulario button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .enlace {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .enlace a {
+            color: #d71920 !important;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        #mensaje {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .contenedor-login h2,
+        .contenedor-login p,
+        .contenedor-login label,
+        .contenedor-login span {
+            color: #111111 !important;
+        }
+
+        .contenedor-login .enlace a {
+            color: #d71920 !important;
+        }
+
+        @media (max-width: 600px) {
+            body > header {
+                padding: 15px 18px !important;
+            }
+
+            body > header h1 {
+                font-size: 22px;
+            }
+
+            .contenedor-login {
+                margin: 30px auto;
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="barra">
+        BIENVENIDO A WESTSHOP
+    </div>
+
+    <header>
+        <h1>WESTSHOP</h1>
+
+        <nav>
+            <a href="/">INICIO</a>
+        </nav>
+    </header>
+
+    <main class="contenedor-login">
+
+        <h2 id="titulo">INICIAR SESIÓN</h2>
+
+        <p style="text-align:center;">
+            Selecciona el tipo de cuenta
+        </p>
+
+        <div class="opciones">
+
+            <button type="button" id="comprador" class="seleccionado">
+                COMPRADOR
+            </button>
+
+            <button type="button" id="vendedor">
+                VENDEDOR
+            </button>
+
+        </div>
+
+        <form id="formulario" class="formulario">
+
+            <div id="camposRegistro" style="display:none;">
+
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre">
+
+                <label for="apellido">Apellido</label>
+                <input type="text" id="apellido">
+
+                <label for="telefono">Teléfono</label>
+                <input type="text" id="telefono">
+
+            </div>
+
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" required>
+
+            <label for="contrasena">Contraseña</label>
+            <input type="password"
+                   id="contrasena"
+                   required
+                   minlength="6">
+
+            <button type="submit" id="botonEnviar">
+                INGRESAR
+            </button>
+
+        </form>
+
+        <div class="enlace">
+
+            <span id="textoCuenta">
+                ¿No tienes una cuenta?
+            </span>
+
+            <a id="cambiarFormulario">
+                Regístrate aquí
+            </a>
+
+        </div>
+
+        <p id="mensaje"></p>
+
+    </main>
+
+    <script>
+        let tipoCuenta = "comprador";
+        let modoRegistro = false;
+
+        console.log("WESTSHOP: SE CARGÓ EL LOGIN NUEVO");
+
+        const obtenerElemento = (id) => {
+            return document.getElementById(id);
+        };
+
+        function seleccionarTipo(tipo) {
+            tipoCuenta = tipo;
+
+            console.log("CUENTA SELECCIONADA:", tipoCuenta);
+
+            obtenerElemento("comprador").classList.toggle(
+                "seleccionado",
+                tipo === "comprador"
+            );
+
+            obtenerElemento("vendedor").classList.toggle(
+                "seleccionado",
+                tipo === "vendedor"
+            );
+
+            obtenerElemento("mensaje").textContent = "";
+        }
+
+        function cambiarModo() {
+            modoRegistro = !modoRegistro;
+
+            obtenerElemento("camposRegistro").style.display =
+                modoRegistro ? "block" : "none";
+
+            obtenerElemento("titulo").textContent =
+                modoRegistro ? "CREAR CUENTA" : "INICIAR SESIÓN";
+
+            obtenerElemento("botonEnviar").textContent =
+                modoRegistro ? "REGISTRARME" : "INGRESAR";
+
+            obtenerElemento("textoCuenta").textContent =
+                modoRegistro
+                    ? "¿Ya tienes una cuenta?"
+                    : "¿No tienes una cuenta?";
+
+            obtenerElemento("cambiarFormulario").textContent =
+                modoRegistro
+                    ? "Inicia sesión aquí"
+                    : "Regístrate aquí";
+
+            obtenerElemento("nombre").required = modoRegistro;
+            obtenerElemento("apellido").required = modoRegistro;
+            obtenerElemento("telefono").required = modoRegistro;
+
+            obtenerElemento("mensaje").textContent = "";
+        }
+
+        obtenerElemento("comprador").addEventListener("click", () => {
+            seleccionarTipo("comprador");
+        });
+
+        obtenerElemento("vendedor").addEventListener("click", () => {
+            seleccionarTipo("vendedor");
+        });
+
+        obtenerElemento("cambiarFormulario").addEventListener("click", cambiarModo);
+
+        obtenerElemento("formulario").addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const mensaje = obtenerElemento("mensaje");
+            const boton = obtenerElemento("botonEnviar");
+
+            mensaje.textContent = "";
+            boton.disabled = true;
+
+            const datos = {
+                correo: obtenerElemento("correo").value.trim(),
+                contrasena: obtenerElemento("contrasena").value
+            };
+
+            const rutaCuenta =
+                tipoCuenta === "vendedor" ? "/vendedor" : "/usuario";
+
+            const direccion = rutaCuenta +
+                (modoRegistro ? "/registro" : "/login");
+
+            if (modoRegistro) {
+                datos.nombre = obtenerElemento("nombre").value.trim();
+                datos.apellido = obtenerElemento("apellido").value.trim();
+                datos.telefono = obtenerElemento("telefono").value.trim();
+            }
+
+            try {
+                const respuesta = await fetch(direccion, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(datos)
+                });
+
+                const resultado = await respuesta.json();
+
+                if (!respuesta.ok) {
+                    throw new Error(
+                        resultado.detail || "No se pudo completar la solicitud."
+                    );
+                }
+
+                if (modoRegistro) {
+                    mensaje.textContent =
+                        resultado.mensaje ||
+                        "Cuenta creada correctamente. Ahora inicia sesión.";
+
+                    mensaje.style.color = "green";
+
+                    cambiarModo();
+                    obtenerElemento("contrasena").value = "";
+
+                    return;
+                }
+
+                if (resultado.id === undefined || resultado.id === null) {
+                    throw new Error(
+                        "El servidor no devolvió el ID de la cuenta al iniciar sesión."
+                    );
+                }
+
+                // Guardar los datos de la sesión
+                const tipoGuardado = (
+                    resultado.tipo || tipoCuenta
+                ).toLowerCase().trim();
+
+                localStorage.setItem("usuario_id", String(resultado.id));
+                localStorage.setItem(
+                    "usuario_nombre",
+                    resultado.nombre || ""
+                );
+                localStorage.setItem("tipo_cuenta", tipoGuardado);
+
+                console.log("ID:", localStorage.getItem("usuario_id"));
+                console.log("TIPO:", localStorage.getItem("tipo_cuenta"));
+
+                if (
+                    localStorage.getItem("usuario_id") !== String(resultado.id) ||
+                    localStorage.getItem("tipo_cuenta") !== tipoGuardado
+                ) {
+                    throw new Error(
+                        "No se pudo guardar la sesión en este navegador."
+                    );
+                }
+
+                window.location.replace("/");
+
+            } catch (error) {
+                mensaje.textContent =
+                    error.message || "Ocurrió un error al iniciar sesión.";
+
+                mensaje.style.color = "red";
+
+                console.error("Error de inicio de sesión:", error);
+
+            } finally {
+                boton.disabled = false;
+            }
+        });
+    </script>
+
+</body>
+</html>

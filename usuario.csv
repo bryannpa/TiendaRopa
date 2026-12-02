@@ -1,2 +1,5 @@
-id,nombre,apellido,correo,telefono,activo
-1,sebas,parra,sebas@gmail.com,322346185,True
+id,nombre,apellido,correo,telefono,activo,contrasena
+3,sophia,penagos,sophi@gmai.com,3264789545,True,6c59a5058aebc48e80623e2565cb6716$67f5e559c77d032b3e70489bfd5d1b70a913f30dfa7eddd9cc28ec053bd3a3d8
+4,david,camacho,david@gmail.com,3652148574,True,f58a2086c04429299c079879ceda3174$267d9b169743d1dd39829f1398b338a53531c2fa2d56eb08ea5b427b308f47af
+5,santiago,parra,santi@gmail.com,3223461883,True,f1b9a1a093a953efeeb41e6fc78eb3ad$9aa5bc4572cc2813bfd0bb21cba064820d31b159ef5c9af45cf6de397c60ccaf
+6,santiago,parra,santiii@gmail.com,3223461883,True,b837fe70c8f4d78809cf0dd32f0617af$00bda56bfea5f6d62d00618d64a783ca19aa9496cf6d2cc4408794177c69e1d0

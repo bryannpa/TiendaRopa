@@ -1,5 +1,6 @@
 from pydantic import BaseModel
 
+
 class PrendaBase(BaseModel):
     tipo: str
     talla: str
@@ -7,10 +8,12 @@ class PrendaBase(BaseModel):
     cantidad: int
     color: str
     vendedor_id: int
+    imagen: str = ""
 
 
 class PrendaID(PrendaBase):
-    id : int
+    id: int
+
 
 class PrendaRespuesta(PrendaID):
     nombre_vendedor: str

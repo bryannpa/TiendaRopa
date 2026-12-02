@@ -95,34 +95,3 @@ nav a{
     text-align: center;
     min-height: 200px;
 }
-
-.productos p {
-    margin-top: 25px;
-}
-
-footer{
-    background-color: #111;
-    color: white;
-    text-align: center;
-    padding: 25px;
-    font-size: 12px;
-}
-
-@media(max-width: 650px){
-    header{
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    nav a{
-        margin: 5px;
-    }
-
-    .contenido h2{
-        font-size: 42px;
-    }
-
-    .tarjetas {
-        flex-direction: column;
-    }
-}
