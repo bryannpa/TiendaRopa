@@ -5,12 +5,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Administrar - WestShop</title>
 
     <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
 
     <style>
+
         body {
             background: #f2f2f2;
             color: #151515;
@@ -42,8 +44,7 @@
             font-weight: 900;
         }
 
-        .marca span,
-        .titulo-seccion span {
+        .marca span {
             color: #d71920;
         }
 
@@ -54,6 +55,10 @@
         .titulo-seccion {
             font-weight: 900;
             text-transform: uppercase;
+        }
+
+        .titulo-seccion span {
+            color: #d71920;
         }
 
         .panel-sesion {
@@ -75,6 +80,11 @@
 
         .label {
             color: #222;
+        }
+
+        .input,
+        .select select {
+            border-radius: 5px;
         }
 
         .button.is-danger {
@@ -120,17 +130,13 @@
             margin-top: 15px;
         }
 
-        .separador {
-            border: none;
-            height: 5px;
-            background: #d71920;
-            margin: 55px 0;
+        .mensaje.error,
+        .mensaje.exito {
+            display: block;
         }
 
-        .tabla-compradores {
-            background: white;
-            padding: 15px;
-            border-radius: 8px;
+        .producto .buttons {
+            margin-top: 15px;
         }
 
         @media(max-width: 600px) {
@@ -138,7 +144,105 @@
                 padding: 25px 12px;
             }
         }
+
+
+
+        /* Ventana personalizada para confirmar la eliminación */
+        .modal-eliminar {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-eliminar.activo {
+            display: flex;
+        }
+
+        .contenido-modal {
+            background: #fff;
+            width: 100%;
+            max-width: 420px;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, .25);
+            animation: aparecerModal .2s ease;
+        }
+
+        .icono-papelera {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #fff0f0;
+            color: #d71920;
+            font-size: 30px;
+        }
+
+        .contenido-modal h3 {
+            font-size: 23px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            color: #171717;
+        }
+
+        .contenido-modal p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .botones-modal {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .boton-cancelar-modal,
+        .boton-confirmar-modal {
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background .2s, transform .2s;
+        }
+
+        .boton-cancelar-modal {
+            background: #eee;
+            color: #222;
+        }
+
+        .boton-cancelar-modal:hover {
+            background: #ddd;
+        }
+
+        .boton-confirmar-modal {
+            background: #d71920;
+            color: white;
+        }
+
+        .boton-confirmar-modal:hover {
+            background: #a90e15;
+            transform: translateY(-1px);
+        }
+
+        @keyframes aparecerModal {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
     </style>
+
 </head>
 
 <body>
@@ -148,6 +252,7 @@
     </div>
 
     <nav class="navbar">
+
         <div class="navbar-brand">
             <a href="/" class="navbar-item marca">
                 WEST<span>SHOP</span>
@@ -161,7 +266,9 @@
                 </a>
             </div>
         </div>
+
     </nav>
+
 
     <main class="admin container is-fluid">
 
@@ -175,16 +282,18 @@
                 Sesión de vendedor
             </p>
 
-            <button class="button is-danger" onclick="cerrarSesion()">
+            <button class="button is-danger"
+                    onclick="cerrarSesion()">
                 CERRAR SESIÓN
             </button>
+
         </div>
 
-        <!-- ADMINISTRAR PRODUCTOS -->
 
         <h2 class="title is-3 has-text-centered titulo-seccion">
             ADMINISTRAR <span>PRODUCTOS</span>
         </h2>
+
 
         <div class="box formulario">
 
@@ -195,9 +304,11 @@
             <form id="formularioPrenda">
 
                 <div class="field">
+
                     <label class="label">Tipo de prenda</label>
 
                     <div class="control select is-fullwidth">
+
                         <select id="tipo" required>
                             <option value="">Selecciona una opción</option>
                             <option value="camisa">Camisa</option>
@@ -206,66 +317,109 @@
                             <option value="falda">Falda</option>
                             <option value="accesorios">Accesorios</option>
                         </select>
+
                     </div>
+
                 </div>
+
 
                 <div class="field">
                     <label class="label">Talla</label>
-                    <input class="input" type="text" id="talla" required>
+                    <div class="control">
+                        <input class="input" type="text" id="talla" required>
+                    </div>
                 </div>
+
 
                 <div class="field">
                     <label class="label">Precio</label>
-                    <input class="input" type="number" id="precio"
-                        min="0.01" step="0.01" required>
+                    <div class="control">
+                        <input class="input"
+                            type="number"
+                            id="precio"
+                            min="0.01"
+                            step="0.01"
+                            required>
+                    </div>
                 </div>
+
 
                 <div class="field">
                     <label class="label">Cantidad</label>
-                    <input class="input" type="number" id="cantidad"
-                        min="0" required>
+                    <div class="control">
+                        <input class="input"
+                            type="number"
+                            id="cantidad"
+                            min="0"
+                            required>
+                    </div>
                 </div>
+
 
                 <div class="field">
                     <label class="label">Color</label>
-                    <input class="input" type="text" id="color" required>
+                    <div class="control">
+                        <input class="input" type="text" id="color" required>
+                    </div>
                 </div>
+
 
                 <div class="field">
                     <label class="label">ID del vendedor</label>
-                    <input class="input" type="number" id="vendedor_id"
-                        min="1" required readonly>
+                    <div class="control">
+                        <input class="input"
+                            type="number"
+                            id="vendedor_id"
+                            min="1"
+                            required
+                            readonly>
+                    </div>
                 </div>
+
 
                 <div class="field">
+
                     <label class="label">Fotografía de la prenda</label>
 
-                    <input class="input" type="file" id="imagen"
-                        accept="image/jpeg,image/png,image/webp">
+                    <div class="control">
+                        <input class="input"
+                            type="file"
+                            id="imagen"
+                            accept="image/jpeg,image/png,image/webp">
+                    </div>
 
-                    <img id="vistaPrevia" alt="Vista previa">
+                    <img id="vistaPrevia"
+                        alt="Vista previa de la prenda">
 
                     <p class="help">
-                        Formatos JPG, PNG o WEBP. Máximo 5 MB.
+                        Formatos permitidos: JPG, PNG o WEBP. Máximo 5 MB.
                     </p>
+
                 </div>
 
+
                 <div class="buttons">
-                    <button type="submit" id="botonGuardar"
+
+                    <button type="submit"
+                        id="botonGuardar"
                         class="button is-danger">
                         REGISTRAR PRENDA
                     </button>
 
-                    <button type="button" class="button is-dark"
+                    <button type="button"
+                        class="button is-dark"
                         onclick="cancelarEdicion()">
                         CANCELAR
                     </button>
+
                 </div>
 
             </form>
 
             <div id="mensaje" class="notification mensaje"></div>
+
         </div>
+
 
         <h2 class="title is-3 has-text-centered titulo-seccion">
             PRODUCTOS <span>REGISTRADOS</span>
@@ -275,112 +429,28 @@
             <div class="column is-12">Cargando productos...</div>
         </div>
 
-        <hr class="separador">
-
-        <!-- ADMINISTRAR COMPRADORES -->
-
-        <h2 class="title is-3 has-text-centered titulo-seccion">
-            ADMINISTRAR <span>COMPRADORES</span>
-        </h2>
-
-        <div class="box formulario">
-
-            <h3 id="tituloComprador" class="title is-4">
-                Registrar comprador
-            </h3>
-
-            <form id="formularioComprador">
-
-                <div class="field">
-                    <label class="label">Nombre</label>
-                    <input class="input" type="text"
-                        id="nombreComprador" required>
-                </div>
-
-                <div class="field">
-                    <label class="label">Apellido</label>
-                    <input class="input" type="text"
-                        id="apellidoComprador" required>
-                </div>
-
-                <div class="field">
-                    <label class="label">Correo</label>
-                    <input class="input" type="email"
-                        id="correoComprador" required>
-                </div>
-
-                <div class="field">
-                    <label class="label">Teléfono</label>
-                    <input class="input" type="text"
-                        id="telefonoComprador" required>
-                </div>
-
-                <div class="field" id="campoContrasena">
-                    <label class="label">Contraseña</label>
-                    <input class="input" type="password"
-                        id="contrasenaComprador" minlength="6">
-                </div>
-
-                <div class="field">
-                    <label class="checkbox">
-                        <input type="checkbox"
-                            id="activoComprador" checked>
-                        Cuenta activa
-                    </label>
-                </div>
-
-                <div class="buttons">
-                    <button type="submit" class="button is-danger"
-                        id="botonComprador">
-                        REGISTRAR COMPRADOR
-                    </button>
-
-                    <button type="button" class="button is-dark"
-                        onclick="cancelarEdicionComprador()">
-                        CANCELAR
-                    </button>
-                </div>
-
-            </form>
-
-            <div id="mensajeComprador"
-                class="notification mensaje"></div>
-        </div>
-
-        <h3 class="title is-4 has-text-centered">
-            COMPRADORES REGISTRADOS
-        </h3>
-
-        <div class="table-container tabla-compradores">
-
-            <table class="table is-fullwidth is-striped is-hoverable">
-
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Nombre</th>
-                        <th>Correo</th>
-                        <th>Teléfono</th>
-                        <th>Estado</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-
-                <tbody id="listaCompradores">
-                    <tr>
-                        <td colspan="6">Cargando compradores...</td>
-                    </tr>
-                </tbody>
-
-            </table>
-
-        </div>
-
     </main>
 
+
+
+
+    <!-- Ventana personalizada de confirmación para eliminar prendas -->
+    <div id="modalEliminar" class="modal-eliminar" role="dialog"
+         aria-modal="true" aria-labelledby="tituloModalEliminar">
+        <div class="contenido-modal">
+            <div class="icono-papelera" aria-hidden="true">&#128465;</div>
+            <h3 id="tituloModalEliminar">¿Eliminar esta prenda?</h3>
+            <p>Esta acción no se puede deshacer. ¿Estás seguro de que deseas eliminar este producto?</p>
+            <div class="botones-modal">
+                <button type="button" class="boton-cancelar-modal"
+                        onclick="cerrarModal(false)">Cancelar</button>
+                <button type="button" class="boton-confirmar-modal"
+                        onclick="cerrarModal(true)">Sí, eliminar</button>
+            </div>
+        </div>
+    </div>
+
     <script>
-
-
 
         const vendedorId = localStorage.getItem("usuario_id");
 
@@ -388,12 +458,10 @@
             localStorage.getItem("usuario_nombre") || "Vendedor";
 
         const tipoCuenta =
-            (localStorage.getItem("tipo_cuenta") || "").toLowerCase().trim();
-
-        let prendaEditando = null;
-        let compradorEditando = null;
+            localStorage.getItem("tipo_cuenta");
 
 
+        // Verificar que sea vendedor
 
         if (tipoCuenta === "vendedor" && vendedorId) {
 
@@ -406,11 +474,13 @@
         } else {
 
             alert("Debes iniciar sesión como vendedor.");
+
             window.location.href = "/login";
 
         }
 
 
+        // Cerrar sesión
 
         function cerrarSesion() {
 
@@ -419,24 +489,36 @@
             localStorage.removeItem("tipo_cuenta");
 
             alert("Has cerrado sesión correctamente.");
+
             window.location.href = "/";
 
         }
 
+
+        // Encabezados del vendedor
+
         function encabezadosVendedor() {
+
             return {
                 "X-Vendedor-Id": vendedorId
             };
+
         }
 
 
+        let prendaEditando = null;
+
+
+        // Corregir ruta de imágenes
 
         function obtenerRutaImagen(imagen) {
 
             if (!imagen) return "";
 
             let ruta = imagen.replace(/\\/g, "/");
+
             ruta = ruta.replace(/^\/+/, "");
+
             ruta = ruta.replace(/^imagenes\//, "");
 
             return "/imagenes/" + ruta;
@@ -444,6 +526,7 @@
         }
 
 
+        // Cargar prendas
 
         async function cargarPrendas() {
 
@@ -483,29 +566,37 @@
                 misPrendas.forEach(prenda => {
 
                     const columna = document.createElement("div");
+
                     columna.className =
                         "column is-12-mobile is-6-tablet is-4-desktop";
 
                     const tarjeta = document.createElement("div");
+
                     tarjeta.className = "card producto";
+
+                    const contenido = document.createElement("div");
+
+                    contenido.className = "card-content";
+
+                    const titulo = document.createElement("h3");
+
+                    titulo.className = "title is-5";
+
+                    titulo.textContent = prenda.tipo;
 
                     if (prenda.imagen) {
 
                         const fotografia = document.createElement("img");
+
                         fotografia.src = obtenerRutaImagen(prenda.imagen);
+
                         fotografia.alt = "Fotografía de " + prenda.tipo;
+
                         fotografia.className = "imagen-producto";
 
                         tarjeta.appendChild(fotografia);
 
                     }
-
-                    const contenido = document.createElement("div");
-                    contenido.className = "card-content";
-
-                    const titulo = document.createElement("h3");
-                    titulo.className = "title is-5";
-                    titulo.textContent = prenda.tipo;
 
                     const detalles = document.createElement("p");
 
@@ -514,30 +605,44 @@
                         " | Talla: " + prenda.talla +
                         " | Precio: $" + prenda.precio +
                         " | Cantidad: " + prenda.cantidad +
+                        " | Vendedor: " + prenda.nombre_vendedor +
                         " | ID: " + prenda.id;
 
                     const botones = document.createElement("div");
+
                     botones.className = "buttons";
 
                     const botonEditar = document.createElement("button");
+
                     botonEditar.textContent = "EDITAR";
+
                     botonEditar.className = "button is-dark";
+
                     botonEditar.onclick = () => editarPrenda(prenda);
 
                     const botonEliminar = document.createElement("button");
+
                     botonEliminar.textContent = "ELIMINAR";
+
                     botonEliminar.className = "button is-danger";
-                    botonEliminar.onclick = () => eliminarPrenda(prenda.id);
+
+                    botonEliminar.onclick = () =>
+                        eliminarPrenda(prenda.id);
 
                     botones.appendChild(botonEditar);
+
                     botones.appendChild(botonEliminar);
 
                     contenido.appendChild(titulo);
+
                     contenido.appendChild(detalles);
+
                     contenido.appendChild(botones);
 
                     tarjeta.appendChild(contenido);
+
                     columna.appendChild(tarjeta);
+
                     lista.appendChild(columna);
 
                 });
@@ -558,6 +663,8 @@
 
         }
 
+
+        // Registrar o actualizar prendas
 
         document.getElementById("formularioPrenda").addEventListener(
             "submit",
@@ -593,11 +700,21 @@
 
                 const datos = new FormData();
 
-                datos.append("tipo", document.getElementById("tipo").value);
-                datos.append("talla", document.getElementById("talla").value);
-                datos.append("precio", document.getElementById("precio").value);
-                datos.append("cantidad", document.getElementById("cantidad").value);
-                datos.append("color", document.getElementById("color").value);
+                datos.append("tipo",
+                    document.getElementById("tipo").value);
+
+                datos.append("talla",
+                    document.getElementById("talla").value);
+
+                datos.append("precio",
+                    document.getElementById("precio").value);
+
+                datos.append("cantidad",
+                    document.getElementById("cantidad").value);
+
+                datos.append("color",
+                    document.getElementById("color").value);
+
                 datos.append("vendedor_id", vendedorId);
 
                 if (archivoImagen) {
@@ -611,9 +728,13 @@
                     if (prendaEditando === null) {
 
                         respuesta = await fetch("/prenda/", {
+
                             method: "POST",
+
                             headers: encabezadosVendedor(),
+
                             body: datos
+
                         });
 
                     } else {
@@ -650,6 +771,7 @@
                     );
 
                     cancelarEdicion();
+
                     cargarPrendas();
 
                 } catch (error) {
@@ -666,33 +788,39 @@
             }
         );
 
+
+        // Mostrar mensajes
+
         function mostrarMensaje(texto, tipo) {
 
             const mensaje = document.getElementById("mensaje");
 
-            mensaje.style.display = "block";
-
-            mensaje.className =
-                "notification mensaje " +
-                (tipo === "error" ? "is-danger" : "is-success");
+            mensaje.className = "notification mensaje " + tipo;
 
             mensaje.textContent = texto;
 
         }
 
 
+        // Vista previa de imagen
 
         document.getElementById("imagen").addEventListener(
             "change",
             function() {
 
                 const archivo = this.files[0];
-                const vistaPrevia = document.getElementById("vistaPrevia");
+
+                const vistaPrevia =
+                    document.getElementById("vistaPrevia");
 
                 if (!archivo) {
+
                     vistaPrevia.src = "";
+
                     vistaPrevia.style.display = "none";
+
                     return;
+
                 }
 
                 if (!["image/jpeg", "image/png", "image/webp"].includes(archivo.type)) {
@@ -703,6 +831,9 @@
                     );
 
                     this.value = "";
+
+                    vistaPrevia.src = "";
+
                     vistaPrevia.style.display = "none";
 
                     return;
@@ -717,6 +848,9 @@
                     );
 
                     this.value = "";
+
+                    vistaPrevia.src = "";
+
                     vistaPrevia.style.display = "none";
 
                     return;
@@ -724,12 +858,14 @@
                 }
 
                 vistaPrevia.src = URL.createObjectURL(archivo);
+
                 vistaPrevia.style.display = "block";
 
             }
         );
 
 
+        // Editar prenda
 
         function editarPrenda(prenda) {
 
@@ -739,45 +875,102 @@
                 "Editar prenda #" + prenda.id;
 
             document.getElementById("tipo").value = prenda.tipo;
+
             document.getElementById("talla").value = prenda.talla;
+
             document.getElementById("precio").value = prenda.precio;
+
             document.getElementById("cantidad").value = prenda.cantidad;
+
             document.getElementById("color").value = prenda.color;
+
             document.getElementById("vendedor_id").value = vendedorId;
 
-            const vistaPrevia = document.getElementById("vistaPrevia");
+            const vistaPrevia =
+                document.getElementById("vistaPrevia");
 
             document.getElementById("imagen").value = "";
 
             if (prenda.imagen) {
+
                 vistaPrevia.src = obtenerRutaImagen(prenda.imagen);
+
                 vistaPrevia.style.display = "block";
+
             } else {
+
                 vistaPrevia.src = "";
+
                 vistaPrevia.style.display = "none";
+
             }
 
             document.getElementById("botonGuardar").textContent =
                 "Guardar cambios";
 
-            document.getElementById("formularioPrenda")
-                .scrollIntoView({ behavior: "smooth" });
+            window.scrollTo(0, 0);
 
         }
 
 
 
+
+        // Abrir la ventana personalizada y esperar la decisión del vendedor
+        function confirmarEliminacion() {
+            return new Promise((resolve) => {
+                const modal = document.getElementById("modalEliminar");
+                window.resolverConfirmacion = resolve;
+                modal.classList.add("activo");
+                modal.querySelector(".boton-confirmar-modal").focus();
+            });
+        }
+
+        // Cerrar la ventana y devolver true o false según la elección
+        function cerrarModal(resultado) {
+            const modal = document.getElementById("modalEliminar");
+            modal.classList.remove("activo");
+
+            if (window.resolverConfirmacion) {
+                window.resolverConfirmacion(resultado);
+                window.resolverConfirmacion = null;
+            }
+        }
+
+        // Cerrar al hacer clic fuera de la ventana
+        document.getElementById("modalEliminar").addEventListener(
+            "click",
+            function(event) {
+                if (event.target === this) cerrarModal(false);
+            }
+        );
+
+        // Permitir cerrar con la tecla Escape
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                const modal = document.getElementById("modalEliminar");
+                if (modal.classList.contains("activo")) cerrarModal(false);
+            }
+        });
+
+
+        // Eliminar prenda
+
         async function eliminarPrenda(id) {
 
-            if (!confirm("¿Seguro que deseas eliminar esta prenda?")) {
+            const confirmar = await confirmarEliminacion();
+
+            if (!confirmar) {
                 return;
             }
 
             try {
 
                 const respuesta = await fetch("/prenda/" + id, {
+
                     method: "DELETE",
+
                     headers: encabezadosVendedor()
+
                 });
 
                 if (!respuesta.ok) {
@@ -814,6 +1007,7 @@
         }
 
 
+        // Cancelar edición
 
         function cancelarEdicion() {
 
@@ -823,351 +1017,32 @@
 
             document.getElementById("vendedor_id").value = vendedorId;
 
-            const vistaPrevia = document.getElementById("vistaPrevia");
+            const vistaPrevia =
+                document.getElementById("vistaPrevia");
 
             vistaPrevia.src = "";
+
             vistaPrevia.style.display = "none";
 
             const mensaje = document.getElementById("mensaje");
 
-            mensaje.style.display = "none";
+            mensaje.className = "notification mensaje";
+
             mensaje.textContent = "";
 
             document.getElementById("tituloFormulario").textContent =
                 "Registrar nueva prenda";
 
             document.getElementById("botonGuardar").textContent =
-                "REGISTRAR PRENDA";
+                "Registrar prenda";
 
         }
 
 
-
-        function mostrarMensajeComprador(texto, tipo) {
-
-            const mensaje = document.getElementById("mensajeComprador");
-
-            mensaje.style.display = "block";
-
-            mensaje.className =
-                "notification mensaje " +
-                (tipo === "error" ? "is-danger" : "is-success");
-
-            mensaje.textContent = texto;
-
-        }
-
-
-
-        async function cargarCompradores() {
-
-            const lista = document.getElementById("listaCompradores");
-
-            try {
-
-                const respuesta = await fetch("/usuario/");
-
-                if (!respuesta.ok) {
-                    throw new Error("No se pudieron consultar los compradores.");
-                }
-
-                const compradores = await respuesta.json();
-
-                lista.innerHTML = "";
-
-                if (compradores.length === 0) {
-
-                    lista.innerHTML = `
-                        <tr>
-                            <td colspan="6">No hay compradores registrados.</td>
-                        </tr>
-                    `;
-
-                    return;
-
-                }
-
-                compradores.forEach(comprador => {
-
-                    const fila = document.createElement("tr");
-
-                    const valores = [
-                        comprador.id,
-                        comprador.nombre + " " + comprador.apellido,
-                        comprador.correo,
-                        comprador.telefono,
-                        comprador.activo ? "Activo" : "Inactivo"
-                    ];
-
-                    valores.forEach(valor => {
-
-                        const celda = document.createElement("td");
-                        celda.textContent = valor;
-                        fila.appendChild(celda);
-
-                    });
-
-                    const acciones = document.createElement("td");
-
-                    const botonEditar = document.createElement("button");
-
-                    botonEditar.textContent = "EDITAR";
-                    botonEditar.className = "button is-dark is-small";
-                    botonEditar.onclick = () => editarComprador(comprador);
-
-                    const botonEliminar = document.createElement("button");
-
-                    botonEliminar.textContent = "ELIMINAR";
-                    botonEliminar.className = "button is-danger is-small";
-                    botonEliminar.onclick = () => eliminarComprador(comprador.id);
-
-                    acciones.appendChild(botonEditar);
-                    acciones.appendChild(botonEliminar);
-
-                    fila.appendChild(acciones);
-
-                    lista.appendChild(fila);
-
-                });
-
-            } catch (error) {
-
-                lista.innerHTML = `
-                    <tr>
-                        <td colspan="6">Error al cargar compradores.</td>
-                    </tr>
-                `;
-
-                console.error(error);
-
-            }
-
-        }
-
-
-
-        document.getElementById("formularioComprador").addEventListener(
-            "submit",
-            async function(event) {
-
-                event.preventDefault();
-
-                const datos = {
-
-                    nombre: document.getElementById("nombreComprador").value.trim(),
-                    apellido: document.getElementById("apellidoComprador").value.trim(),
-                    correo: document.getElementById("correoComprador").value.trim(),
-                    telefono: document.getElementById("telefonoComprador").value.trim(),
-                    activo: document.getElementById("activoComprador").checked
-
-                };
-
-                const contrasena =
-                    document.getElementById("contrasenaComprador").value;
-
-                try {
-
-                    let respuesta;
-
-                    if (compradorEditando === null) {
-
-                        if (contrasena.length < 6) {
-
-                            mostrarMensajeComprador(
-                                "La contraseña debe tener mínimo 6 caracteres.",
-                                "error"
-                            );
-
-                            return;
-
-                        }
-
-                        datos.contrasena = contrasena;
-
-                        respuesta = await fetch("/usuario/registro", {
-
-                            method: "POST",
-
-                            headers: {
-                                "Content-Type": "application/json"
-                            },
-
-                            body: JSON.stringify(datos)
-
-                        });
-
-                    } else {
-
-                        respuesta = await fetch(
-                            "/usuario/" + compradorEditando,
-                            {
-                                method: "PUT",
-
-                                headers: {
-                                    "Content-Type": "application/json"
-                                },
-
-                                body: JSON.stringify(datos)
-                            }
-                        );
-
-                    }
-
-                    const resultado = await respuesta.json();
-
-                    if (!respuesta.ok) {
-
-                        mostrarMensajeComprador(
-                            resultado.detail || "No se pudo guardar el comprador.",
-                            "error"
-                        );
-
-                        return;
-
-                    }
-
-                    mostrarMensajeComprador(
-                        compradorEditando === null
-                            ? "Comprador registrado correctamente."
-                            : "Comprador actualizado correctamente.",
-                        "exito"
-                    );
-
-                    cancelarEdicionComprador();
-                    cargarCompradores();
-
-                } catch (error) {
-
-                    mostrarMensajeComprador(
-                        "No fue posible conectar con el servidor.",
-                        "error"
-                    );
-
-                    console.error(error);
-
-                }
-
-            }
-        );
-
-
-        function editarComprador(comprador) {
-
-            compradorEditando = comprador.id;
-
-            document.getElementById("tituloComprador").textContent =
-                "Editar comprador #" + comprador.id;
-
-            document.getElementById("nombreComprador").value =
-                comprador.nombre;
-
-            document.getElementById("apellidoComprador").value =
-                comprador.apellido;
-
-            document.getElementById("correoComprador").value =
-                comprador.correo;
-
-            document.getElementById("telefonoComprador").value =
-                comprador.telefono;
-
-            document.getElementById("activoComprador").checked =
-                comprador.activo;
-
-            document.getElementById("campoContrasena").style.display =
-                "none";
-
-            document.getElementById("contrasenaComprador").required =
-                false;
-
-            document.getElementById("botonComprador").textContent =
-                "GUARDAR CAMBIOS";
-
-            document.getElementById("formularioComprador")
-                .scrollIntoView({ behavior: "smooth" });
-
-        }
-
-
-
-        function cancelarEdicionComprador() {
-
-            compradorEditando = null;
-
-            document.getElementById("formularioComprador").reset();
-
-            document.getElementById("tituloComprador").textContent =
-                "Registrar comprador";
-
-            document.getElementById("botonComprador").textContent =
-                "REGISTRAR COMPRADOR";
-
-            document.getElementById("campoContrasena").style.display =
-                "block";
-
-            document.getElementById("contrasenaComprador").required =
-                false;
-
-            document.getElementById("mensajeComprador").style.display =
-                "none";
-
-        }
-
-
-
-        async function eliminarComprador(id) {
-
-            if (!confirm(
-                "¿Estás seguro de eliminar este comprador? Esta acción no se puede deshacer."
-            )) {
-                return;
-            }
-
-            try {
-
-                const respuesta = await fetch("/usuario/" + id, {
-                    method: "DELETE"
-                });
-
-                const resultado = await respuesta.json();
-
-                if (!respuesta.ok) {
-
-                    mostrarMensajeComprador(
-                        resultado.detail || "No se pudo eliminar el comprador.",
-                        "error"
-                    );
-
-                    return;
-
-                }
-
-                mostrarMensajeComprador(
-                    "Comprador eliminado correctamente.",
-                    "exito"
-                );
-
-                cargarCompradores();
-
-            } catch (error) {
-
-                mostrarMensajeComprador(
-                    "No fue posible conectar con el servidor.",
-                    "error"
-                );
-
-                console.error(error);
-
-            }
-
-        }
-
-
+        // Cargar productos del vendedor
 
         if (tipoCuenta === "vendedor" && vendedorId) {
-
             cargarPrendas();
-            cargarCompradores();
-
         }
 
     </script>
